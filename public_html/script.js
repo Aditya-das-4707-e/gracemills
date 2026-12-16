@@ -57,8 +57,8 @@ function waLink(message){
 function productOrderMessage(p, v){
   return "Hello Grace Mills! I would like to place an order for the following product:\n\n" + p.name + "\nSize: " + v.label + "\nPrice: " + INR(v.price) + "\nPlease confirm availability and delivery. Thank you!";
 }
-/* reuse the modal's WhatsApp icon on the card order buttons */
-const WA_ICON = (document.querySelector('#mWa svg')||{outerHTML:''}).outerHTML;
+/* reuse the floating button's WhatsApp icon on the card order buttons */
+const WA_ICON = (document.querySelector('.wa-float svg')||{outerHTML:''}).outerHTML;
 
 /* ---------- render product cards ---------- */
 function productCardHTML(p){
@@ -126,12 +126,6 @@ function attachCardOrderEvents(){
 
 /* ---------- modal ---------- */
 const modal=document.getElementById('modal');
-function selectVariant(p, idx){
-  const v=p.sizes[idx];
-  document.querySelectorAll('#mSizes .m-size-btn').forEach((b,i)=>b.classList.toggle('active', i===idx));
-  document.getElementById('mPrice').textContent=INR(v.price);
-  document.getElementById('mWa').href=waLink(productOrderMessage(p, v));
-}
 function openModal(id){
   const p=PRODUCTS.find(x=>x.id===id); if(!p) return;
   document.getElementById('mImg').src=p.image;
@@ -143,17 +137,8 @@ function openModal(id){
   document.getElementById('mDesc').textContent=p.detail;
   document.getElementById('mIng').innerHTML=p.seeds.map(i=>'<li>'+i+'</li>').join('');
   document.getElementById('mBen').innerHTML=p.benefits.map(i=>'<li>'+i+'</li>').join('');
-  const sizesEl=document.getElementById('mSizes');
-  sizesEl.innerHTML='';
-  p.sizes.forEach((v,i)=>{
-    const b=document.createElement('button');
-    b.type='button';
-    b.className='m-size m-size-btn';
-    b.textContent=v.label+' — '+INR(v.price);
-    b.addEventListener('click',()=>selectVariant(p,i));
-    sizesEl.appendChild(b);
-  });
-  selectVariant(p,0);
+  /* details-only popup: ordering happens from the cards, price shows first size */
+  document.getElementById('mPrice').textContent=INR(p.sizes[0].price);
   modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
 }
