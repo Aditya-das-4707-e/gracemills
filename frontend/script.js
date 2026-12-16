@@ -5,7 +5,7 @@ const PRODUCTS = [
     id:'groundnut-oil', name:'Wood-Pressed Groundnut Oil', category:'Kitchen', featured:true,
     short:'Classic wooden-pressed groundnut oil with a rich, nutty aroma for everyday cooking.',
     sizes:[{label:'500ml',price:450},{label:'1 Ltr',price:850}],
-    image:'images/groundnut-oil.webp',
+    image:'images/groundnut.jpeg',
     detail:'Our signature oil. Fresh groundnut kernels are pressed slowly in a wooden ghani at low temperature, keeping the natural nutty aroma, golden colour and vitamin E intact. A dependable everyday oil for frying, tadka and daily meals.',
     seeds:['100% sun-dried groundnut kernels','Wooden ghani pressed below 40°C','No refining or bleaching','Unfiltered, naturally settled','No preservatives or additives'],
     benefits:['Ideal for everyday cooking & frying','Rich in natural vitamin E','Heart-friendly good fats (MUFA & PUFA)','Distinct nutty aroma & taste','Cholesterol-free & chemical-free']
@@ -14,7 +14,7 @@ const PRODUCTS = [
     id:'coconut-oil', name:'Cold-Pressed Coconut Oil', category:'Kitchen', featured:true,
     short:'Aromatic cold-pressed coconut oil for cooking, hair and skin care.',
     sizes:[{label:'200ml',price:200},{label:'400ml',price:400},{label:'500ml',price:500},{label:'1 Ltr',price:900}],
-    image:'images/coconut-oil.webp',
+    image:'images/coconut.jpeg',
     detail:'Pressed from fresh, mature coconuts within hours of de-husking. Cold-pressing preserves the gentle coconut aroma and the natural MCT fats this oil is loved for. Equally at home in your kitchen and your dressing table.',
     seeds:['Fresh mature coconut copra','Cold pressed below 40°C','No refining or heating','Naturally settled, no filtering aids','No preservatives or additives'],
     benefits:['Rich in natural MCT fats','Great for sautéing & South Indian cooking','Nourishes hair & scalp','Gentle moisturiser for skin','100% edible-grade & chemical-free']
@@ -23,7 +23,7 @@ const PRODUCTS = [
     id:'sesame-oil', name:'Sesame (Gingelly) Oil', category:'Kitchen', featured:true,
     short:'Traditional gingelly oil with a deep, toasty aroma — the taste of classic home cooking.',
     sizes:[{label:'200ml',price:300},{label:'500ml',price:650},{label:'1 Ltr',price:1200}],
-    image:'images/sesame-oil.webp',
+    image:'images/sesame.jpeg',
     detail:'The grandmother of all Indian oils. Roasted-style aroma, deep amber colour and the warmth only real gingelly oil brings to pickles, dosa batter and traditional dishes. Naturally rich in sesamol, a powerful antioxidant.',
     seeds:['Premium dried sesame seeds','Wooden ghani pressed below 40°C','No refining or blending','Naturally settled','No preservatives or additives'],
     benefits:['Signature aroma for traditional dishes','Naturally rich in antioxidants (sesamol)','Supports warm oil massages','Balances Vata in Ayurvedic practice','Perfect for pickles & podis']
@@ -32,7 +32,7 @@ const PRODUCTS = [
     id:'mustard-oil', name:'Cold-Pressed Mustard Oil', category:'Kitchen',
     short:'Pungent, sharp kachi ghani mustard oil for curries, pickles and fries.',
     sizes:[{label:'1 Ltr',price:350},{label:'2 Ltr',price:700},{label:'5 Ltr',price:1750}],
-    image:'images/mustard-oil.webp',
+    image:'images/mustard.jpeg',
     detail:'Kachi ghani mustard oil with the sharp, familiar pungency that makes Bengali and North Indian dishes sing. Cold-pressing keeps its natural allyl isothiocyanate and plant omega-3s exactly where they should be.',
     seeds:['Bold mustard seeds (rai)','Kachi ghani cold pressed','No refining or heating','Naturally settled','No preservatives or additives'],
     benefits:['Natural plant omega-3 (ALA)','Classic pungency for pickles & curries','Ideal for deep frying & wok cooking','Natural antibacterial properties','Strong aroma, zero blending']
@@ -41,7 +41,7 @@ const PRODUCTS = [
     id:'almond-oil', name:'Cold-Pressed Almond Oil', category:'Skin & Hair',
     short:'Sweet almond oil for glowing skin, stronger hair and gentle massage.',
     sizes:[{label:'100ml',price:500},{label:'250ml',price:1250},{label:'500ml',price:2200}],
-    image:'images/almond-oil.webp',
+    image:'images/almond.jpeg',
     detail:'A kitchen-grade, cold-pressed sweet almond oil prized by generations for skin, hair and massage. Light, vitamin-E rich and easily absorbed — also food-safe for drizzling and baking.',
     seeds:['Sweet almond kernels','Cold pressed below 40°C','No mineral oil or blending','Food-grade & cosmetic-grade','No preservatives or fragrance'],
     benefits:['Deep, gentle skin moisturiser','Strengthens hair & soothes scalp','Rich in natural vitamin E','Ideal for baby massage','Food-safe & multipurpose']
@@ -55,7 +55,7 @@ function waLink(message){
   return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
 }
 function productOrderMessage(p, v){
-  return "Hello Grace Mills! I would like to place an order for the following product:\n\n" + p.name + "\nSize: " + v.label + "\nPrice: " + INR(v.price) + "\nDelivery charges extra.\n\nPlease confirm availability and delivery. Thank you!";
+  return "Hello Grace Mills! I would like to place an order for the following product:\n\n" + p.name + "\nSize: " + v.label + "\nPrice: " + INR(v.price) + "\nPlease confirm availability and delivery. Thank you!";
 }
 
 /* ---------- render product cards ---------- */
