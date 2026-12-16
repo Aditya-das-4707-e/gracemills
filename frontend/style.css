@@ -340,13 +340,16 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   .foot-logo img{width:64px;height:64px}
   .section{padding:60px 0}
   .why-grid{grid-template-columns:1fr 1fr}
-  .about-grid{grid-template-columns:.85fr 1.15fr;gap:18px}
+  .about-grid{grid-template-columns:.85fr 1.15fr;gap:14px 18px;align-items:start}
+  .about-text{display:contents}
+  .about-img{grid-column:1;grid-row:1/span 2}
+  .about-text .eyebrow{grid-column:2;grid-row:1;align-self:end}
+  .about-text h2{grid-column:2;grid-row:2;font-size:1.45rem}
+  .about-text p{grid-column:1/-1;font-size:.92rem}
   .about-img .deco{display:none}
   .about-img .badge{display:none}
-  .about-text h2{font-size:1.45rem}
-  .about-text p{font-size:.88rem}
-  .mv-item{padding:14px}
-  .mv{grid-template-columns:1fr}
+  .mv{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:12px}
+  .mv-item{padding:16px 14px}
   .foot-grid{grid-template-columns:1fr}
   .wrap{padding:0 18px}
   .wa-float{width:65px;height:65px;right:16px;bottom:16px}
@@ -360,6 +363,7 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   .why-card p{font-size:.8rem}
   .prod-name{font-size:.92rem}
   .prod-desc{font-size:.76rem}
+  .about-text h2{font-size:1.3rem}
   .section{padding:48px 0}
   .section-head{margin-bottom:34px}
   .hero h1{font-size:2.1rem}
