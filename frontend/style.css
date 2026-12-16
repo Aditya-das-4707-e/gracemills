@@ -94,13 +94,7 @@ header.nav.scrolled .logo-text .s{color:var(--gold-deep)}
 header.nav.scrolled .nav-links a{color:var(--ink)}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:width .3s var(--ease)}
 .nav-links a:hover::after,.nav-links a.active::after{width:100%}
-.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;z-index:120}
-.burger span{width:26px;height:2.5px;background:#fff;border-radius:2px;transition:.3s}
-header.nav.scrolled .burger span{background:var(--green-deep)}
-.burger.open span{background:var(--green-deep) !important}
-.burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-.burger.open span:nth-child(2){opacity:0}
-.burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
 
 /* ===== HERO ===== */
 .hero{
@@ -318,7 +312,6 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   header.nav{padding:14px 0}
   header.nav.scrolled{padding:10px 0}
   .nav-inner{padding-left:18px;padding-right:18px}
-  .burger{display:flex;padding:10px}
   .logo{gap:11px}
   .logo-img{width:62px;height:62px}
   .logo-text .b{font-size:1.38rem}
@@ -329,15 +322,16 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   .hero-inner{padding:126px 0 58px}
   .hero-stats{gap:26px;margin-top:38px}
   .hero-stats .st .n{font-size:1.5rem}
-  .modal-card{grid-template-columns:1fr;max-height:90vh}
-  .modal-img{min-height:240px;max-height:36vh}
-  .modal-body{padding:24px 22px;max-height:none}
+  .modal{padding:12px}
+  .modal-card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);max-height:94vh;max-height:94dvh}
+  .modal-img{min-height:0;height:32vh;height:32dvh}
+  .modal-body{padding:24px 22px;max-height:none;min-height:0}
   .prod-grid{gap:16px}
   .prod-card{flex-basis:calc((100% - 16px)/2)}
   .prod-body{padding:14px 14px 16px}
   .prod-name{font-size:1rem}
   .prod-desc{font-size:.8rem}
-  .prod-foot{flex-direction:column;align-items:flex-start;gap:9px}
+  .prod-foot{gap:10px}
   .prod-view{padding:8px 14px;font-size:.75rem}
   .prod-price .amt{font-size:1.05rem}
   .contact-card{padding:24px 20px}
@@ -369,4 +363,13 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   .btn{padding:13px 24px;font-size:.92rem}
   .m-actions{flex-direction:column}
   .m-actions .btn{width:100%}
+}
+@media(max-width:600px){
+  /* phones: full-width product cards, price and View Details side by side */
+  .prod-card{flex-basis:100%}
+  .prod-body{padding:16px 18px 18px}
+  .prod-name{font-size:1.08rem}
+  .prod-desc{font-size:.85rem}
+  .prod-view{padding:9px 16px;font-size:.8rem}
+  .prod-price .amt{font-size:1.15rem}
 }

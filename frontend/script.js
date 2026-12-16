@@ -119,14 +119,11 @@ function closeModal(){
 modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeModal));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&modal.classList.contains('open')) closeModal(); });
 
-/* ---------- nav: scroll style + active link + mobile toggle ---------- */
+/* ---------- nav: scroll style + active link ---------- */
 const nav=document.getElementById('nav');
 const navLinks=document.getElementById('navLinks');
-const burger=document.getElementById('burger');
 function onScroll(){ nav.classList.toggle('scrolled', window.scrollY>40); }
 window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
-burger.addEventListener('click',()=>{ burger.classList.toggle('open'); navLinks.classList.toggle('open'); });
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ burger.classList.remove('open'); navLinks.classList.remove('open'); }));
 
 const sections=[...document.querySelectorAll('section[id]')];
 const navAnchors=[...navLinks.querySelectorAll('a')];
