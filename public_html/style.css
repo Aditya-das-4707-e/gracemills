@@ -97,7 +97,7 @@ header.nav.scrolled .nav-links a{color:var(--ink)}
   background:var(--green-deep);
   color:#fff;
 }
-/* full-bleed user-provided oil photo (images/hero-oil.jpg, from img/oil.png) */
+/* full-bleed oil photo (images/hero-oil.webp, optimized from the CC0 master in img/oil.jpg) */
 .hero-bg{position:absolute;inset:0;overflow:hidden}
 /* desktop: portrait photo on a wide screen shows only a horizontal slice —
    position it high so the jug's cork + spout stay in frame (bottom olives crop out on desktop) */
