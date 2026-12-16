@@ -55,7 +55,7 @@ function waLink(message){
   return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
 }
 function productOrderMessage(p, v){
-  return "Hello Grace Mills! I would like to place an order for the following product:\n\n" + p.name + "\nSize: " + v.label + "\nPrice: " + INR(v.price) + "\nPlease confirm availability and delivery. Thank you!";
+  return "Hello Grace Mills! I would like to place an order for the following product:\n\n" + p.name + "\nSize: " + v.label + "\nPrice: " + INR(v.price) + " + delivary charge\nPlease confirm availability and delivery. Thank you!";
 }
 /* reuse the floating button's WhatsApp icon on the card order buttons */
 const WA_ICON = (document.querySelector('.wa-float svg')||{outerHTML:''}).outerHTML;
@@ -75,6 +75,7 @@ function productCardHTML(p){
         + '<span class="prod-price"><span class="cur">Price</span><span class="amt">'+INR(p.sizes[0].price)+'</span><span class="sz">/ '+p.sizes[0].label+'</span></span>'
         + '<span class="prod-view">View Details →</span>'
       + '</div>'
+      + '<div class="delivery-note">+ delivary charge</div>'
       + '<div class="prod-order">'
         + '<div class="card-size-label">Select Size</div>'
         + '<div class="card-sizes">'
