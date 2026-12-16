@@ -164,6 +164,8 @@ header.nav.scrolled .nav-links a{color:var(--ink)}
 }
 .prod-card:hover .prod-view{transform:translateY(-1px);box-shadow:0 6px 16px rgba(240,192,0,.5)}
 /* card quick order: size pills + WhatsApp button under every card */
+/* small delivery-charge note under the price row */
+.delivery-note{font-family:'Poppins',sans-serif;font-size:.68rem;font-weight:500;color:var(--muted);margin-top:8px}
 .prod-order{margin-top:16px;padding-top:14px;border-top:1px solid var(--beige)}
 .card-size-label{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px}
 /* min-height = two pill rows on every card, so the price row, Select Size
