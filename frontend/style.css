@@ -316,7 +316,7 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   .logo-img{width:62px;height:62px}
   .logo-text .b{font-size:1.38rem}
   .logo-text .s{font-size:.64rem;letter-spacing:.2em}
-  .hero{min-height:auto}
+  .hero{min-height:100vh;min-height:100svh}
   .hero::before{background:linear-gradient(180deg,rgba(27,61,18,.90) 0%,rgba(27,61,18,.78) 55%,rgba(27,61,18,.58) 100%)}
   .hero .wrap{padding-left:18px;padding-right:18px}
   .hero-inner{padding:126px 0 58px}
