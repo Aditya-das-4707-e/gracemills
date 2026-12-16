@@ -293,7 +293,8 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   .nav-links{gap:22px}
   .nav-links a{font-size:.94rem}
   .why-grid{grid-template-columns:repeat(2,1fr)}
-  .about-grid{grid-template-columns:1fr;gap:36px}
+  .about-grid{grid-template-columns:1fr 1.15fr;gap:28px;align-items:center}
+  .about-img img{aspect-ratio:1/1}
   .hero .wrap{margin:0 auto;padding-left:22px;padding-right:22px}
   .hero-inner{max-width:640px;padding:148px 0 76px}
   .hero-bg img{object-position:62% 45%}
@@ -339,6 +340,12 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   .foot-logo img{width:64px;height:64px}
   .section{padding:60px 0}
   .why-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:.85fr 1.15fr;gap:18px}
+  .about-img .deco{display:none}
+  .about-img .badge{display:none}
+  .about-text h2{font-size:1.45rem}
+  .about-text p{font-size:.88rem}
+  .mv-item{padding:14px}
   .mv{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
   .wrap{padding:0 18px}
