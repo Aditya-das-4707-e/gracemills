@@ -57,6 +57,8 @@ function waLink(message){
 function productOrderMessage(p, v){
   return "Hello Grace Mills! I would like to place an order for the following product:\n\n" + p.name + "\nSize: " + v.label + "\nPrice: " + INR(v.price) + "\nPlease confirm availability and delivery. Thank you!";
 }
+/* reuse the modal's WhatsApp icon on the card order buttons */
+const WA_ICON = (document.querySelector('#mWa svg')||{outerHTML:''}).outerHTML;
 
 /* ---------- render product cards ---------- */
 function productCardHTML(p){
@@ -73,6 +75,13 @@ function productCardHTML(p){
         + '<span class="prod-price"><span class="cur">Price</span><span class="amt">'+INR(p.sizes[0].price)+'</span><span class="sz">/ '+p.sizes[0].label+'</span></span>'
         + '<span class="prod-view">View Details →</span>'
       + '</div>'
+      + '<div class="prod-order">'
+        + '<div class="card-size-label">Select Size</div>'
+        + '<div class="card-sizes">'
+          + p.sizes.map((v,i)=>'<button type="button" class="card-size-btn'+(i===0?' active':'')+'" data-size-idx="'+i+'" aria-label="Select size '+v.label+'">'+v.label+' — '+INR(v.price)+'</button>').join('')
+        + '</div>'
+        + '<a class="btn btn-wa card-order-btn" href="'+waLink(productOrderMessage(p,p.sizes[0]))+'" target="_blank" rel="noopener">'+WA_ICON+'Order on WhatsApp</a>'
+      + '</div>'
     + '</div>'
   + '</article>';
 }
@@ -80,6 +89,7 @@ function renderProducts(){
   const grid=document.getElementById('prodGrid');
   grid.innerHTML = PRODUCTS.map(productCardHTML).join('');
   attachCardEvents();
+  attachCardOrderEvents();
   observeReveals();
 }
 
@@ -93,11 +103,32 @@ function attachCardEvents(sel){
   });
 }
 
+/* ---------- card quick order: size pills + WhatsApp button (no modal) ---------- */
+function attachCardOrderEvents(){
+  document.querySelectorAll('.prod-card[data-id]').forEach(card=>{
+    if(card.dataset.orderBound) return; card.dataset.orderBound='1';
+    const p=PRODUCTS.find(x=>x.id===card.dataset.id); if(!p) return;
+    const orderBtn=card.querySelector('.card-order-btn');
+    card.querySelectorAll('.card-size-btn').forEach(btn=>{
+      btn.addEventListener('click',e=>{
+        e.stopPropagation(); /* don't open the details modal */
+        const v=p.sizes[Number(btn.dataset.sizeIdx)]; if(!v) return;
+        card.querySelectorAll('.card-size-btn').forEach(b=>b.classList.toggle('active', b===btn));
+        const amt=card.querySelector('.prod-price .amt'); if(amt) amt.textContent=INR(v.price);
+        const sz=card.querySelector('.prod-price .sz'); if(sz) sz.textContent='/ '+v.label;
+        if(orderBtn) orderBtn.href=waLink(productOrderMessage(p,v));
+      });
+    });
+    /* let WhatsApp open in a new tab, but don't also open the modal */
+    if(orderBtn) orderBtn.addEventListener('click',e=>{ e.stopPropagation(); });
+  });
+}
+
 /* ---------- modal ---------- */
 const modal=document.getElementById('modal');
 function selectVariant(p, idx){
   const v=p.sizes[idx];
-  document.querySelectorAll('.m-size-btn').forEach((b,i)=>b.classList.toggle('active', i===idx));
+  document.querySelectorAll('#mSizes .m-size-btn').forEach((b,i)=>b.classList.toggle('active', i===idx));
   document.getElementById('mPrice').textContent=INR(v.price);
   document.getElementById('mWa').href=waLink(productOrderMessage(p, v));
 }
