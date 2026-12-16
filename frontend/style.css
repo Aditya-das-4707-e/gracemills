@@ -77,18 +77,13 @@ header.nav.scrolled{background:rgba(251,247,234,.94);backdrop-filter:blur(12px);
   padding-left:clamp(22px,7vw,110px);
   padding-right:clamp(22px,7vw,110px);
 }
-.logo{display:flex;align-items:center;gap:16px;flex:none}
+.logo{display:flex;align-items:center;flex:none}
 .logo-img{
-  width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;
-  box-shadow:0 10px 26px rgba(0,0,0,.36);border:2px solid rgba(255,255,255,.7);
-  transition:box-shadow .3s,border-color .3s;
+  height:68px;width:auto;max-width:48vw;display:block;flex:none;
+  filter:drop-shadow(0 6px 16px rgba(0,0,0,.35));
+  transition:filter .3s;
 }
-header.nav.scrolled .logo-img{box-shadow:0 4px 12px rgba(46,90,30,.18);border-color:var(--beige)}
-.logo-text{display:flex;flex-direction:column;line-height:1.05}
-.logo-text .b{font-family:'Playfair Display',serif;font-weight:700;font-size:1.72rem;color:#fff;white-space:nowrap}
-.logo-text .s{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
-header.nav.scrolled .logo-text .b{color:var(--green-deep)}
-header.nav.scrolled .logo-text .s{color:var(--gold-deep)}
+header.nav.scrolled .logo-img{filter:drop-shadow(0 3px 8px rgba(46,90,30,.18))}
 .nav-links{display:flex;align-items:center;gap:26px}
 .nav-links a{font-weight:400;font-size:.98rem;position:relative;color:#fff;transition:color .25s;white-space:nowrap}
 header.nav.scrolled .nav-links a{color:var(--ink)}
@@ -149,7 +144,6 @@ header.nav.scrolled .nav-links a{color:var(--ink)}
 .prod-img{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--cream-2)}
 .prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .prod-card:hover .prod-img img{transform:scale(1.08)}
-.prod-badge{position:absolute;top:12px;left:12px;background:var(--orange);color:#fff;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:50px;box-shadow:0 4px 10px rgba(224,123,42,.4)}
 .prod-body{padding:18px 18px 22px;display:flex;flex-direction:column;flex:1}
 .prod-cat{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:5px}
 .prod-name{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--green-deep);margin-bottom:6px}
@@ -215,7 +209,7 @@ footer{background:#12290A;color:rgba(255,255,255,.72);padding:46px 0 26px}
 .foot-bottom a{color:inherit;text-decoration:underline}
 .foot-bottom a:hover{color:var(--gold)}
 .foot-logo{display:flex;align-items:center}
-.foot-logo img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid rgba(240,192,0,.5)}
+.foot-logo img{height:72px;width:auto;max-width:100%}
 
 /* ===== FLOATING WHATSAPP ===== */
 .wa-float{
@@ -292,9 +286,7 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
 @media(max-width:980px){
   .nav-inner{padding-left:22px;padding-right:22px}
   .logo{gap:13px}
-  .logo-img{width:72px;height:72px}
-  .logo-text .b{font-size:1.52rem}
-  .logo-text .s{font-size:.68rem;letter-spacing:.2em}
+  .logo-img{height:60px}
   .nav-links{gap:22px}
   .nav-links a{font-size:.94rem}
   .why-grid{grid-template-columns:repeat(2,1fr)}
@@ -319,9 +311,7 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   header.nav.scrolled{padding:10px 0}
   .nav-inner{padding-left:18px;padding-right:18px}
   .logo{gap:11px}
-  .logo-img{width:62px;height:62px}
-  .logo-text .b{font-size:1.38rem}
-  .logo-text .s{font-size:.64rem;letter-spacing:.2em}
+  .logo-img{height:50px}
   .hero{min-height:100vh;min-height:100svh}
   .hero::before{background:linear-gradient(180deg,rgba(27,61,18,.90) 0%,rgba(27,61,18,.78) 55%,rgba(27,61,18,.58) 100%)}
   .hero .wrap{padding-left:18px;padding-right:18px}
@@ -342,7 +332,7 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   .prod-price .amt{font-size:1.05rem}
   .contact-card{padding:24px 20px}
   .contact-cta{padding:30px 22px}
-  .foot-logo img{width:64px;height:64px}
+  .foot-logo img{height:56px}
   .section{padding:60px 0}
   .why-grid{grid-template-columns:1fr 1fr}
   .about-grid{grid-template-columns:.85fr 1.15fr;gap:14px 18px;align-items:start}

@@ -2,7 +2,7 @@ const WHATSAPP_NUMBER = "918427745439"; // business WhatsApp (from the Grace Mil
 
 const PRODUCTS = [
   {
-    id:'groundnut-oil', name:'Wood-Pressed Groundnut Oil', category:'Kitchen', featured:true,
+    id:'groundnut-oil', name:'Wood-Pressed Groundnut Oil', category:'Kitchen',
     short:'Classic wooden-pressed groundnut oil with a rich, nutty aroma for everyday cooking.',
     sizes:[{label:'500ml',price:450},{label:'1 Ltr',price:850}],
     image:'images/groundnut-oil.webp',
@@ -11,7 +11,7 @@ const PRODUCTS = [
     benefits:['Ideal for everyday cooking & frying','Rich in natural vitamin E','Heart-friendly good fats (MUFA & PUFA)','Distinct nutty aroma & taste','Cholesterol-free & chemical-free']
   },
   {
-    id:'coconut-oil', name:'Cold-Pressed Coconut Oil', category:'Kitchen', featured:true,
+    id:'coconut-oil', name:'Cold-Pressed Coconut Oil', category:'Kitchen',
     short:'Aromatic cold-pressed coconut oil for cooking, hair and skin care.',
     sizes:[{label:'200ml',price:200},{label:'400ml',price:400},{label:'500ml',price:500},{label:'1 Ltr',price:900}],
     image:'images/coconut-oil.webp',
@@ -20,7 +20,7 @@ const PRODUCTS = [
     benefits:['Rich in natural MCT fats','Great for sautéing & South Indian cooking','Nourishes hair & scalp','Gentle moisturiser for skin','100% edible-grade & chemical-free']
   },
   {
-    id:'sesame-oil', name:'Sesame (Gingelly) Oil', category:'Kitchen', featured:true,
+    id:'sesame-oil', name:'Sesame (Gingelly) Oil', category:'Kitchen',
     short:'Traditional gingelly oil with a deep, toasty aroma — the taste of classic home cooking.',
     sizes:[{label:'200ml',price:300},{label:'500ml',price:650},{label:'1 Ltr',price:1200}],
     image:'images/sesame-oil.webp',
@@ -63,7 +63,6 @@ function productCardHTML(p){
   return ''
   + '<article class="prod-card reveal" data-id="'+p.id+'" tabindex="0" role="button" aria-label="View details of '+p.name+'">'
     + '<div class="prod-img">'
-      + (p.featured?'<span class="prod-badge">Bestseller</span>':'')
       + '<img src="'+p.image+'" alt="'+p.name+'" loading="lazy" />'
     + '</div>'
     + '<div class="prod-body">'
@@ -106,7 +105,7 @@ function openModal(id){
   const p=PRODUCTS.find(x=>x.id===id); if(!p) return;
   document.getElementById('mImg').src=p.image;
   document.getElementById('mImg').alt=p.name;
-  document.getElementById('mBadge').textContent = p.featured?'Bestseller':p.category;
+  document.getElementById('mBadge').textContent = p.category;
   document.getElementById('mCat').textContent=p.category;
   document.getElementById('mName').textContent=p.name;
   document.getElementById('mDesc').textContent=p.detail;
