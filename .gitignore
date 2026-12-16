@@ -1,0 +1,24 @@
+# Python (local server)
+__pycache__/
+*.py[cod]
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local state
+.vercel/
+
+# Dependencies (future-proof)
+node_modules/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & generated preview screenshots
+*.log
+preview-*.png
