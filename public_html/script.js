@@ -29,7 +29,7 @@ const PRODUCTS = [
     benefits:['Signature aroma for traditional dishes','Naturally rich in antioxidants (sesamol)','Supports warm oil massages','Balances Vata in Ayurvedic practice','Perfect for pickles & podis']
   },
   {
-    id:'mustard-oil', name:'Cold-Pressed Mustard Oil', category:'Kitchen',
+    id:'mustard-oil', name:'Cold-Pressed Mustard Oil', category:'Kitchen', featured:true,
     short:'Pungent, sharp kachi ghani mustard oil for curries, pickles and fries.',
     sizes:[{label:'1 Ltr',price:350},{label:'2 Ltr',price:700},{label:'5 Ltr',price:1750}],
     image:'images/mustard.jpeg',
@@ -38,7 +38,7 @@ const PRODUCTS = [
     benefits:['Natural plant omega-3 (ALA)','Classic pungency for pickles & curries','Ideal for deep frying & wok cooking','Natural antibacterial properties','Strong aroma, zero blending']
   },
   {
-    id:'almond-oil', name:'Cold-Pressed Almond Oil', category:'Skin & Hair',
+    id:'almond-oil', name:'Cold-Pressed Almond Oil', category:'Skin & Hair', featured:true,
     short:'Sweet almond oil for glowing skin, stronger hair and gentle massage.',
     sizes:[{label:'100ml',price:500},{label:'250ml',price:1250},{label:'500ml',price:2200}],
     image:'images/almond.jpeg',
@@ -67,7 +67,6 @@ function productCardHTML(p){
       + '<img src="'+p.image+'" alt="'+p.name+'" loading="lazy" />'
     + '</div>'
     + '<div class="prod-body">'
-      + '<span class="prod-cat">'+p.category+'</span>'
       + '<h3 class="prod-name">'+p.name+'</h3>'
       + '<p class="prod-desc">'+p.short+'</p>'
       + '<div class="prod-foot">'
@@ -106,8 +105,9 @@ function openModal(id){
   const p=PRODUCTS.find(x=>x.id===id); if(!p) return;
   document.getElementById('mImg').src=p.image;
   document.getElementById('mImg').alt=p.name;
-  document.getElementById('mBadge').textContent = p.featured?'Bestseller':p.category;
-  document.getElementById('mCat').textContent=p.category;
+  const badge=document.getElementById('mBadge');
+  badge.textContent = p.featured?'Bestseller':'';
+  badge.style.display = p.featured?'block':'none';
   document.getElementById('mName').textContent=p.name;
   document.getElementById('mDesc').textContent=p.detail;
   document.getElementById('mIng').innerHTML=p.seeds.map(i=>'<li>'+i+'</li>').join('');

@@ -100,8 +100,8 @@ header.nav.scrolled .nav-links a{color:var(--ink)}
 /* full-bleed user-provided oil photo (images/hero-oil.jpg, from img/oil.png) */
 .hero-bg{position:absolute;inset:0;overflow:hidden}
 /* desktop: portrait photo on a wide screen shows only a horizontal slice —
-   position it low so the oil stream + bowl stay in frame (jug at top is cropped out on desktop) */
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+   position it high so the jug's cork + spout stay in frame (bottom olives crop out on desktop) */
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .hero::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(90deg,rgba(27,61,18,.90) 0%,rgba(27,61,18,.80) 38%,rgba(46,90,30,.42) 66%,rgba(27,61,18,.20) 100%);
@@ -146,9 +146,8 @@ header.nav.scrolled .nav-links a{color:var(--ink)}
 .prod-img{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--cream-2)}
 .prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .prod-card:hover .prod-img img{transform:scale(1.08)}
-.prod-badge{position:absolute;top:12px;left:12px;background:var(--orange);color:#fff;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:50px;box-shadow:0 4px 10px rgba(224,123,42,.4)}
+.prod-badge{position:absolute;z-index:2;top:12px;left:12px;background:var(--orange);color:#fff;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:50px;box-shadow:0 4px 10px rgba(224,123,42,.4)}
 .prod-body{padding:18px 18px 22px;display:flex;flex-direction:column;flex:1}
-.prod-cat{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:5px}
 .prod-name{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--green-deep);margin-bottom:6px}
 .prod-desc{font-size:.85rem;color:var(--muted);flex:1;margin-bottom:14px}
 .prod-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -245,7 +244,6 @@ footer{background:#12290A;color:rgba(255,255,255,.72);padding:46px 0 26px}
 .modal-body::-webkit-scrollbar-thumb{background:var(--beige);border-radius:8px}
 .modal-close{position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;border-radius:50%;background:#fff;border:none;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow-sm);transition:.25s;color:var(--green-deep)}
 .modal-close:hover{transform:rotate(90deg);background:var(--green);color:#fff}
-.m-cat{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
 .m-name{font-size:1.7rem;color:var(--green-deep);margin:6px 0 8px}
 .m-price{font-family:'Poppins',sans-serif;font-weight:600;font-size:1.35rem;color:var(--green-deep);margin-bottom:14px}
 .m-desc{color:var(--ink);font-size:.94rem;margin-bottom:18px}
@@ -297,7 +295,7 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   .about-img img{aspect-ratio:1/1}
   .hero .wrap{margin:0 auto;padding-left:22px;padding-right:22px}
   .hero-inner{max-width:640px;padding:148px 0 76px}
-  .hero-bg img{object-position:62% 45%}
+  .hero-bg img{object-position:62% 38%}
   .contact-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr 1fr}
 }

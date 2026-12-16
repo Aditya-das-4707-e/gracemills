@@ -16,11 +16,11 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=2" />
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=2" />
-<link rel="preload" as="image" href="images/hero-oil.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="images/hero-oil.webp?v=cc0-1" fetchpriority="high" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=dark-green-30" />
+<link rel="stylesheet" href="style.css?v=dark-green-33" />
 </head>
 <body>
 
@@ -40,9 +40,12 @@
 </header>
 
 <!-- ============ HERO ============ -->
+<!-- Hero photo: "Olive Oil (Unsplash)" by Roberta Sorge, CC0 public domain
+     (Wikimedia Commons) — free for commercial use, no watermark. Replaced
+     the previous Dreamstime watermarked preview. -->
 <section class="hero" id="home">
   <div class="hero-bg" aria-hidden="true">
-    <img src="images/hero-oil.webp" alt="" fetchpriority="high" decoding="async" />
+    <img src="images/hero-oil.webp?v=cc0-1" alt="" fetchpriority="high" decoding="async" />
   </div>
   <div class="wrap">
     <div class="hero-inner reveal">
@@ -173,7 +176,6 @@
     <button class="modal-close" data-close aria-label="Close">✕</button>
     <div class="modal-img"><span class="m-badge" id="mBadge"></span><img id="mImg" src="" alt="" /></div>
     <div class="modal-body">
-      <span class="m-cat" id="mCat"></span>
       <h3 class="m-name" id="mName"></h3>
       <div class="m-price" id="mPrice"></div>
       <p class="m-desc" id="mDesc"></p>
@@ -190,6 +192,6 @@
   </div>
 </div>
 
-<script src="script.js?v=dark-green-24"></script>
+<script src="script.js?v=dark-green-26"></script>
 </body>
 </html>
