@@ -158,6 +158,7 @@ header.nav.scrolled .nav-links a{color:var(--ink)}
 .prod-price{display:inline-flex;align-items:baseline;gap:7px;line-height:1}
 .prod-price .cur{font-family:'Poppins',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .prod-price .amt{font-family:'Poppins',sans-serif;font-weight:600;font-size:1.12rem;letter-spacing:.1px;color:var(--green-deep)}
+.prod-price .sz{font-family:'Poppins',sans-serif;font-size:.72rem;font-weight:500;color:var(--muted)}
 .prod-view{
   display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
   background:var(--gold);color:var(--green-deep);
@@ -257,6 +258,10 @@ footer{background:#12290A;color:rgba(255,255,255,.72);padding:46px 0 26px}
 .m-list li{font-size:.88rem;color:var(--ink);padding-left:24px;position:relative}
 .m-list li::before{content:"✦";position:absolute;left:0;top:0;color:var(--gold-deep);font-size:.8rem}
 .m-size{display:inline-flex;align-items:center;gap:8px;background:#F5EBCC;color:var(--green-deep);padding:6px 16px;border-radius:50px;font-size:.82rem;font-weight:500}
+.m-sizes{display:flex;flex-wrap:wrap;gap:8px}
+.m-size-btn{border:1.5px solid var(--beige);cursor:pointer;font-family:inherit;transition:background .25s,color .25s,border-color .25s}
+.m-size-btn:hover{border-color:var(--gold-deep)}
+.m-size-btn.active{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
 .m-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid var(--beige)}
 .m-actions .btn{flex:1;justify-content:center;min-width:160px}
 
