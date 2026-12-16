@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Serve the Grace Mills site (in the frontend/ folder) on localhost.
+Serve the Grace Mills site (in the public_html/ folder) on localhost.
 
 Usage:
     python manage.py            # http://localhost:8000
@@ -16,8 +16,8 @@ import http.server
 import webbrowser
 from pathlib import Path
 
-# Serve the frontend/ folder next to this file, wherever you run it from.
-FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
+# Serve the public_html/ folder next to this file, wherever you run it from.
+PUBLIC_HTML = Path(__file__).resolve().parent / "public_html"
 
 
 def main():
@@ -27,14 +27,14 @@ def main():
     parser.add_argument("--no-open", action="store_true", help="Don't auto-open the browser")
     args = parser.parse_args()
 
-    if not (FRONTEND_DIR / "index.html").exists():
-        raise SystemExit(f"Error: {FRONTEND_DIR / 'index.html'} not found.")
+    if not (PUBLIC_HTML / "index.html").exists():
+        raise SystemExit(f"Error: {PUBLIC_HTML / 'index.html'} not found.")
 
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=FRONTEND_DIR)
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=PUBLIC_HTML)
     server = http.server.ThreadingHTTPServer((args.host, args.port), handler)
 
     url = f"http://localhost:{args.port}/"
-    print(f"Serving frontend/ at {url}", flush=True)
+    print(f"Serving public_html/ at {url}", flush=True)
     print("Press Ctrl+C to stop.", flush=True)
     if not args.no_open:
         try:
