@@ -323,10 +323,10 @@ header.nav{animation:fadeSlideDown .7s var(--ease) both}
   .hero-inner{padding:126px 0 58px}
   .hero-stats{gap:26px;margin-top:38px}
   .hero-stats .st .n{font-size:1.5rem}
-  .modal{padding:12px}
-  .modal-card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);max-height:94vh;max-height:94dvh}
-  .modal-img{min-height:0;height:32vh;height:32dvh}
-  .modal-body{padding:24px 22px;max-height:none;min-height:0}
+  .modal{padding:12px;overscroll-behavior:contain}
+  .modal-card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);max-height:94vh;max-height:94svh;transform:none}
+  .modal-img{min-height:0;height:32vh;height:32svh}
+  .modal-body{padding:24px 22px;max-height:none;min-height:0;overscroll-behavior:contain}
   .prod-grid{gap:16px}
   .prod-card{flex-basis:calc((100% - 16px)/2)}
   .prod-body{padding:14px 14px 16px}
